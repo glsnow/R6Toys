@@ -59,6 +59,8 @@
 #'     \emph{current} graphics device without creating a new plot.}
 #'   \item{\code{drawTurtle()}}{Draw the turtle icon at its current position
 #'     and heading (called internally by \code{plot()} and \code{Add()}).}
+#'   \item{\code{reset()}}{Return the turtle to position \code{(0, 0)} with
+#'     heading \code{0}, pen up, and discard all drawn lines.}
 #'   \item{\code{print()}}{No-op; suppresses automatic R6 output.}
 #' }
 #'
@@ -471,6 +473,21 @@ R6TurtleGraphics <- R6Class("R6TurtleGraphics",
     #' @param dist Numeric. Distance to move backward.
     #' @return The \code{R6TurtleGraphics} object (invisibly).
     back = function(dist) self$move(-dist),
+
+    #' @description
+    #' Reset the turtle to its starting state: position \code{(0, 0)},
+    #' heading \code{0}, pen up, and all previously drawn lines discarded.
+    #' If \code{autoplot} is \code{TRUE}, the plot is redrawn (now blank,
+    #' aside from the turtle icon).
+    #' @return The \code{R6TurtleGraphics} object (invisibly).
+    reset = function() {
+      self$pen.down  <- FALSE
+      self$cur.pos   <- c(0, 0)
+      self$cur.dir   <- 0
+      self$lines.dll <- R6DLL$new()
+      if (self$autoplot) self$plot()
+      invisible(self)
+    },
 
     #' @description
     #' No-op print method; suppresses the default R6 object summary.

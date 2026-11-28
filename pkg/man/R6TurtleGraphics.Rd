@@ -76,6 +76,8 @@ want to use a graphical device with recording turned off, or set
     \emph{current} graphics device without creating a new plot.}
   \item{\code{drawTurtle()}}{Draw the turtle icon at its current position
     and heading (called internally by \code{plot()} and \code{Add()}).}
+  \item{\code{reset()}}{Return the turtle to position \code{(0, 0)} with
+    heading \code{0}, pen up, and discard all drawn lines.}
   \item{\code{print()}}{No-op; suppresses automatic R6 output.}
 }
 }
@@ -291,6 +293,7 @@ display it or \code{show <- FALSE} to hide it.}
     \item \href{#method-R6TurtleGraphics-move}{\code{R6TurtleGraphics$move()}}
     \item \href{#method-R6TurtleGraphics-forward}{\code{R6TurtleGraphics$forward()}}
     \item \href{#method-R6TurtleGraphics-back}{\code{R6TurtleGraphics$back()}}
+    \item \href{#method-R6TurtleGraphics-reset}{\code{R6TurtleGraphics$reset()}}
     \item \href{#method-R6TurtleGraphics-print}{\code{R6TurtleGraphics$print()}}
     \item \href{#method-R6TurtleGraphics-clone}{\code{R6TurtleGraphics$clone()}}
   }
@@ -632,6 +635,24 @@ updating \code{last.move}. Draws a line if the pen is down.
     \describe{
       \item{\code{dist}}{Numeric. Distance to move backward.}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    The \code{R6TurtleGraphics} object (invisibly).
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-R6TurtleGraphics-reset"></a>}}
+\if{latex}{\out{\hypertarget{method-R6TurtleGraphics-reset}{}}}
+\subsection{\code{R6TurtleGraphics$reset()}}{
+  Reset the turtle to its starting state: position \code{(0, 0)},
+heading \code{0}, pen up, and all previously drawn lines discarded.
+If \code{autoplot} is \code{TRUE}, the plot is redrawn (now blank,
+aside from the turtle icon).
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{R6TurtleGraphics$reset()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{

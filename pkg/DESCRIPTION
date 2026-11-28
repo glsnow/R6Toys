@@ -13,5 +13,5 @@ Encoding: UTF-8
 Depends: R (>= 3.5.0)
 Imports: R6, igraph
 Suggests: pander, rmarkdown, knitr, quarto
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 LazyData: true
